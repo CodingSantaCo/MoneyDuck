@@ -1,0 +1,12 @@
+export type CurrencyCode = "CNY" | "SGD" | "USD" | "EUR" | "JPY" | "GBP";
+export type Wish = { id: string; title: string; description: string; targetAmount: number; currentAmount: number; imageUrl: string; priority: "Low" | "Medium" | "High"; coreWish: boolean };
+export type Jar = { id: string; name: string; targetAmount: number; currentAmount: number; linkedWishId: string };
+export type GooseTransaction = { id: string; type: "deposit" | "withdraw" | "yield"; amount: number; note: string; date: string };
+export type IncomeSplit = { goose: number; jars: number; spending: number };
+export type IncomeRecord = { id: string; amount: number; gooseAmount: number; jarsAmount: number; spendingAmount: number; note: string; date: string };
+export type DiaryEntry = { id: string; title: string; body: string; amount?: number; date: string };
+export type RecurringCost = { id: string; name: string; amount: number; currency: CurrencyCode; cadence: "weekly" | "monthly" | "yearly"; nextDate: string; category: string; active: boolean };
+export type OwnedItem = { id: string; name: string; amount: number; currency: CurrencyCode; purchaseDate: string; category: string; targetDailyCost: number; active: boolean };
+export type UserSettings = { defaultCurrency: CurrencyCode };
+export type FinanceState = { wishes: Wish[]; jars: Jar[]; gooseTransactions: GooseTransaction[]; split: IncomeSplit; incomeRecords: IncomeRecord[]; diary: DiaryEntry[]; recurringCosts: RecurringCost[]; ownedItems: OwnedItem[]; settings: UserSettings };
+export type RecordKind = "wish" | "jar" | "transaction" | "income" | "diary" | "recurring-cost" | "owned-item" | "settings";
